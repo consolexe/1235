@@ -1,0 +1,28 @@
+{
+  "name": "server",
+  "version": "0.0.1",
+  "description": "server",
+  "keywords": [
+    "sHEf2@TY4Ku2CBJ"
+  ],
+  "homepage": "https://github.com/consolexe/sql#readme",
+  "bugs": {
+    "url": "https://github.com/consolexe/sql/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/consolexe/sql.git"
+  },
+  "license": "ISC",
+  "author": "consolexe",
+  "type": "commonjs",
+  "main": "db.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "mysql2": "^3.20.0"
+  }
+}

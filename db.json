@@ -1,0 +1,9 @@
+{
+  "movies": [
+    {
+      "id": 1,
+      "filename": "sample.mp4",
+      "title": "Sample Movie"
+    }
+  ]
+}

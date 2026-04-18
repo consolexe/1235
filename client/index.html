@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Client Player</title>
+  <style>body{font-family:Arial,Helvetica,sans-serif;background:#111;color:#fff;margin:0;padding:20px}#root{max-width:960px;margin:0 auto}</style>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/react-router-dom@6/umd/react-router-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { BrowserRouter, Routes, Route, Link, useParams } = ReactRouterDOM;
+
+    function App(){
+      return (
+        <div style={{display:'flex',flexDirection:'column',minHeight:'100vh'}}>
+          <header style={{padding:'12px 0'}}><h2>RoboMovies</h2></header>
+          <main style={{flex:1}}>
+            <Routes>
+              <Route path="/" element={<Home/>} />
+              <Route path="/movie/:id" element={<Movie/>} />
+              <Route path="*" element={<NotFound/>} />
+            </Routes>
+          </main>
+          <footer style={{padding:'12px 0'}}>&copy; RoboMovies</footer>
+        </div>
+      )
+    }
+
+    function Home(){
+      const [movies, setMovies] = React.useState([])
+      React.useEffect(() => {
+        fetch('/api/movies').then(r=>r.json()).then(setMovies)
+      },[])
+      return (
+        <div>
+          <h3>Фильмы</h3>
+          <ul>
+            {movies.map(m => (
+              <li key={m.id}>
+                <Link to={'/movie/'+m.filename}>{m.title||m.filename}</Link>
+              </li>
+            ))}
+          </ul>
+          <p style={{opacity:.7}}>Чтобы добавить видео — просто поместите файл в папку <b>movies/</b> и добавьте запись в <b>db.json</b>.</p>
+        </div>
+      )
+    }
+
+    function Movie(){
+      const params = useParams();
+      const filename = params.id;
+      const src = `/movie/${encodeURIComponent(filename)}`;
+      return (
+        <div>
+          <h3>Movie: {filename}</h3>
+          <video controls style={{width:'100%',background:'#000'}} src={src}>Your browser does not support HTML5 video.</video>
+        </div>
+      )
+    }
+
+    function NotFound(){
+      return <h3>Not Found</h3>
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'))
+    root.render(
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    )
+  </script>
+</body>
+</html>
